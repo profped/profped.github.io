@@ -1,0 +1,18 @@
+{
+  "title": "Componenti base",
+  "levels": [
+    {
+      "prompt": "Consegna della Passeggiata",
+      "hint": "Suggerimento Passeggiata"
+    },
+    {
+      "prompt": "Consegna della Sfida",
+      "hint": "Suggerimento Sfida"
+    },
+    {
+      "prompt": "Consegna dell’Impresa",
+      "hint": "Suggerimento Impresa"
+    }
+  ],
+  "description": "Conduttori, isolanti e simboli dei componenti."
+}

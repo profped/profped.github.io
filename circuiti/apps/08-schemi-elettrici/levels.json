@@ -1,0 +1,18 @@
+{
+  "title": "Leggere gli schemi",
+  "levels": [
+    {
+      "prompt": "Consegna della Passeggiata",
+      "hint": "Suggerimento Passeggiata"
+    },
+    {
+      "prompt": "Consegna della Sfida",
+      "hint": "Suggerimento Sfida"
+    },
+    {
+      "prompt": "Consegna dell’Impresa",
+      "hint": "Suggerimento Impresa"
+    }
+  ],
+  "description": "Dai simboli dello schema al circuito reale."
+}
