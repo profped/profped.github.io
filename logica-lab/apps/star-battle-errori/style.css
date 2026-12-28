@@ -1,0 +1,96 @@
+/* Stili specifici dell'app "Star Battle: trova gli errori".
+   Tutto il resto (bottoni, schede, feedback) viene da shared/css/base.css. */
+
+
+.topbar { display: flex; align-items: center; gap: .5rem; }
+.topbar select { min-width: 0; flex: 0 1 auto; }
+
+
+/* Effetto quando appare un nuovo schema: dissolvenza con lieve rotazione,
+   poi le stelle compaiono una alla volta (--i = posizione della stella). */
+.board.is-opening { animation: boardIn 800ms ease-out both; }
+.board.is-opening .star {
+  animation: starPop 400ms cubic-bezier(.2, 1.4, .4, 1) both;
+  animation-delay: calc(800ms + var(--i, 0) * 160ms);
+}
+@keyframes boardIn {
+  from { opacity: 0; transform: rotate(-4deg) scale(.92); filter: blur(8px); }
+  to   { opacity: 1; transform: none; filter: none; }
+}
+@keyframes starPop {
+  from { opacity: 0; transform: scale(.2) rotate(-90deg); }
+  to   { opacity: 1; transform: none; }
+}
+
+.game-col .timer { text-align: center; }
+
+.board-wrap { display: flex; justify-content: center; }
+
+.board {
+  --n: 6;
+  display: grid;
+  grid-template-columns: repeat(var(--n), 1fr);
+  width: 100%;
+  aspect-ratio: 1;
+  border: 3px solid var(--text);
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--surface);
+}
+
+.cell {
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  margin: 0;
+  font: inherit;
+  font-size: clamp(1.2rem, 6vw, 2rem);
+  color: var(--text);
+  border: 1px solid var(--cell-line);
+  background: var(--region-color, var(--surface));
+  cursor: default;
+}
+.cell.has-star { cursor: pointer; }
+
+/* Bordi spessi tra regioni diverse */
+.cell.b-top    { border-top:    3px solid var(--text); }
+.cell.b-right  { border-right:  3px solid var(--text); }
+.cell.b-bottom { border-bottom: 3px solid var(--text); }
+.cell.b-left   { border-left:   3px solid var(--text); }
+
+/* Lettera della regione (aiuta anche chi non distingue bene i colori) */
+.cell .tag-letter {
+  position: absolute;
+  top: 2px; left: 4px;
+  font-size: .55em;
+  font-weight: 700;
+  opacity: .85;
+}
+
+/* Segnalazione dell'utente */
+.cell.marked { box-shadow: inset 0 0 0 4px var(--mark); background-image: linear-gradient(var(--mark-soft), var(--mark-soft)); }
+.cell.marked .star { color: var(--mark); }
+
+/* Stelle evidenziate dopo la spiegazione */
+.cell.is-wrong { box-shadow: inset 0 0 0 4px var(--hint); }
+
+.star { line-height: 1; }
+
+.progress-note { color: var(--text-soft); font-size: .9rem; margin: 0; flex: 1; }
+
+/* Lettere nascoste (impostazione locale) */
+.board.hide-letters .tag-letter { display: none; }
+
+/* Stella suggerita dall'aiuto 3 */
+.cell.is-hinted { box-shadow: inset 0 0 0 4px var(--hint); }
+
+/* Colori delle regioni (fino a 8; i valori sono nei temi, in shared/css/themes.css) */
+.r0 { --region-color: var(--r0); }
+.r1 { --region-color: var(--r1); }
+.r2 { --region-color: var(--r2); }
+.r3 { --region-color: var(--r3); }
+.r4 { --region-color: var(--r4); }
+.r5 { --region-color: var(--r5); }
+.r6 { --region-color: var(--r6); }
+.r7 { --region-color: var(--r7); }

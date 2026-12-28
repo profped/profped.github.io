@@ -1,0 +1,9 @@
+/* Labirinti – stili comuni a «Trova la strada» e «La strada più corta»: mappa da tracciare e numero dello schema */
+#mappa { display: block; width: 100%; height: auto; touch-action: none; user-select: none; -webkit-user-select: none; cursor: crosshair; border-radius: var(--radius-sm); }
+#mappa:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+#mappa text { font-family: var(--font); font-weight: 600; fill: var(--text-soft); }
+.numero { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+.numero label { font-weight: 600; }
+.numero input { width: 5.5rem; }
+.numero p { flex-basis: 100%; margin: 0; font-size: .9rem; color: var(--text-soft); }
+.solo-voce { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
