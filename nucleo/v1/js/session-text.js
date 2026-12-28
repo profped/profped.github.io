@@ -114,8 +114,8 @@ LogicaLab.sessionText = (function () {
       domanda: ora => 'Hai finito per oggi? Concludendola, la sessione si chiude e non si può più riprendere. Il resoconto resta disponibile fino alle ' + ora + ', poi la sessione si cancella.',
       si: 'Concludi la sessione',
       no: 'Non ancora',
-      domandaLezione: 'Hai finito questa sessione? Concludendola, si chiude e non si può più riprendere. L\u2019attività della lezione continua.',
-      fattoLezione: 'Bel lavoro. Il resoconto resta disponibile finché l\u2019attività non è conclusa.',
+      domandaLezione: 'Hai finito questa sessione? Concludendola, si chiude e non si può più riprendere. La lezione continua.',
+      fattoLezione: 'Bel lavoro. Il resoconto resta disponibile finché la lezione non è conclusa.',
       fattoTitolo: 'Sessione conclusa.',
       fatto: ora => 'Bel lavoro. Il resoconto resta disponibile fino alle ' + ora + '.',
       vedi: 'Vedi il resoconto',
@@ -129,7 +129,7 @@ LogicaLab.sessionText = (function () {
       scambio: t => 'Riprendendo un\u2019altra sessione, «' + t + '» va in pausa.',
       pausaDalle: ora => 'in pausa dalle ' + ora,
       nuova: 'Nuova sessione',
-      notaLezione: 'Sono le sessioni di questa lezione: prima di lasciare il posto usa \u00abConcludi attività\u00bb.',
+      notaLezione: 'Sono le sessioni di questa lezione: prima di lasciare il posto usa \u00abConcludi lezione\u00bb.',
       nota: 'Le sessioni si cancellano da sole 4 ore dopo l\u2019ultima attività. Se più persone usano questo computer, scarica il resoconto e concludi la sessione prima di lasciare il posto.'
     }
   };
@@ -225,8 +225,8 @@ LogicaLab.sessionText = (function () {
       domanda: ora => 'Avete finito per oggi? Concludendola, la sessione si chiude e non si può più riprendere. Il resoconto resta disponibile fino alle ' + ora + ', poi la sessione si cancella.',
       si: 'Concludi la sessione',
       no: 'Non ancora',
-      domandaLezione: 'Avete finito questa sessione? Concludendola, si chiude e non si può più riprendere. L\u2019attività della lezione continua.',
-      fattoLezione: 'Bel lavoro, a tutti e due. Il resoconto resta disponibile finché l\u2019attività non è conclusa.',
+      domandaLezione: 'Avete finito questa sessione? Concludendola, si chiude e non si può più riprendere. La lezione continua.',
+      fattoLezione: 'Bel lavoro, a tutti e due. Il resoconto resta disponibile finché la lezione non è conclusa.',
       fattoTitolo: 'Sessione conclusa.',
       fatto: ora => 'Bel lavoro, a tutti e due. Il resoconto resta disponibile fino alle ' + ora + '.',
       vedi: 'Vedi il resoconto',
@@ -240,7 +240,7 @@ LogicaLab.sessionText = (function () {
       scambio: t => 'Riprendendo un\u2019altra sessione, «' + t + '» va in pausa.',
       pausaDalle: ora => 'in pausa dalle ' + ora,
       nuova: 'Nuova sessione',
-      notaLezione: 'Sono le sessioni di questa lezione: prima di lasciare il posto usate \u00abConcludi attività\u00bb.',
+      notaLezione: 'Sono le sessioni di questa lezione: prima di lasciare il posto usate \u00abConcludi lezione\u00bb.',
       nota: 'Le sessioni si cancellano da sole 4 ore dopo l\u2019ultima attività. Se più persone usano questo computer, scarica il resoconto e concludi la sessione prima di lasciare il posto.'
     }
   };

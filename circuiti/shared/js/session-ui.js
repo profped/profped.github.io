@@ -240,7 +240,7 @@ LogicaLab.sessionUI = (function () {
     update();
   }
 
-  /* ---------- Fila di tessere (la logica sta nel nucleo: shared/core/tiles-core.js) ----------
+  /* ---------- Fila di tessere (la logica sta in tiles-core.js, nel nucleo) ----------
      Una tessera per prova: ✓ risolta, ✓ su fondo tenue risolta con un aiuto, ○ esaminata e non risolta, ▶ la prova di adesso,
      vuota tratteggiata «da fare»; il numero sta sempre sotto la tessera. Con la prova appena conclusa e la successiva non ancora
      aperta (html[data-schema-concluso="true"], messo dal guscio) la tessera dopo resta «da fare». Nessuna percentuale, nessun rosso. */

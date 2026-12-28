@@ -1,7 +1,8 @@
 /* NUCLEO COMUNE delle suite (v1): si modifica solo qui, repo prof-pedrelli/nucleo. */
 /* Logica Lab – finestra «Personalizza» (solo stile: niente accessibilità né difficoltà).
    È fatta a schede: per aggiungerne una si chiama
-     LogicaLab.personalizza.aggiungiScheda({ id, titolo, crea })      // crea() restituisce il contenuto (un nodo)
+     LogicaLab.personalizza.aggiungiScheda({ id, titolo, crea, spiega })
+   crea() restituisce il contenuto (un nodo); spiega(), facoltativa, i testi da mostrare a sinistra finché la scheda è aperta.
    Per ora c'è solo «Aspetto». I colori dei temi stanno in shared/css/temi-suite.css;
    la scelta la salva settings.js (getTema / setTema). Va caricato dopo ui.js e prima di header.js. */
 window.LogicaLab = window.LogicaLab || {};
@@ -39,14 +40,14 @@ LogicaLab.personalizza = (function () {
     return box;
   }
 
+  function spiegaAspetto() {
+    const testi = ['Scegli un tema: cambia subito. In ogni fila i colori sono, in ordine: ' + COLORI.map(c => c[1].toLowerCase()).join(', ') + '.'];
+    if (LogicaLab.settings.getGlobal('contrasto')) testi.push('È acceso «Alto contrasto» (in Impostazioni): il tema scelto si vedrà sulla pagina quando lo spegni.');
+    return testi;
+  }
+
   function aspetto() {
     const S = LogicaLab.settings;
-    const wrap = el('div', 'stack');
-    wrap.appendChild(el('p', 'field__help', 'Scegli un tema: cambia subito. In ogni fila i colori sono, in ordine: ' +
-      COLORI.map(c => c[1].toLowerCase()).join(', ') + '.'));
-    if (S.getGlobal('contrasto')) {
-      wrap.appendChild(el('p', 'field__help', 'È acceso «Alto contrasto» (in Impostazioni): il tema scelto si vedrà sulla pagina quando lo spegni.'));
-    }
     const riga = el('div', 'pers-aspetto');
     const temi = el('fieldset', 'pers-temi');
     temi.appendChild(el('legend', 'visually-hidden', 'Tema'));
@@ -75,13 +76,13 @@ LogicaLab.personalizza = (function () {
       if (r.checked) mostra(id, nome);
     });
     riga.append(temi, prova);
-    wrap.appendChild(riga);
-    return wrap;
+    return riga;
   }
 
-  aggiungiScheda({ id: 'aspetto', titolo: 'Aspetto', crea: aspetto });
+  aggiungiScheda({ id: 'aspetto', titolo: 'Aspetto', crea: aspetto, spiega: spiegaAspetto });
 
   function open() {
+    let dlg = null;
     const wrap = el('div');
     const tabs = el('div', 'tabs');
     tabs.setAttribute('role', 'tablist');
@@ -99,21 +100,19 @@ LogicaLab.personalizza = (function () {
       b.addEventListener('click', () => scegli(b));
       tabs.appendChild(b);
       wrap.appendChild(pane);
-      return { b: b, pane: pane };
+      return { b: b, pane: pane, spiega: s.spiega };
     });
     function scegli(b) {
       pannelli.forEach(p => {
         p.b.setAttribute('aria-selected', p.b === b ? 'true' : 'false');
         p.pane.hidden = p.b !== b;
+        if (p.b === b) dlg.imposta({ spiega: p.spiega ? p.spiega() : null });
       });
     }
-    scegli(pannelli[0].b);
-    const piede = el('div', 'pers-piede');
     const chiudi = el('button', 'btn btn--primary', 'Chiudi');
     chiudi.type = 'button';
-    piede.appendChild(chiudi);
-    wrap.appendChild(piede);
-    const dlg = LogicaLab.ui.dialog('Personalizza', wrap, { wide: true });
+    dlg = LogicaLab.ui.libro('Personalizza', wrap, { spiega: null, pulsanti: [chiudi] });
+    scegli(pannelli[0].b);
     chiudi.addEventListener('click', () => dlg.close());
     return dlg;
   }

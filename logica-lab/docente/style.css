@@ -1,8 +1,10 @@
 /* Solo per la pagina dell'insegnante. */
 .docente-campi { display: flex; flex-wrap: wrap; gap: 1rem; align-items: flex-end; }
 .docente-campi .field { margin: 0; }
-.docente-codice { display: block; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 2rem; font-weight: 700; overflow-wrap: anywhere; user-select: all; }
-.docente-codice--vuoto { font: inherit; }
+.docente-chiave { display: block; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: clamp(2.5rem, 12vw, 8rem); line-height: 1.1; font-weight: 700; letter-spacing: .04em; white-space: nowrap; user-select: all; }
+.docente-chiave:empty { display: none; }
+.docente-chiave--scaduta { text-decoration: line-through; opacity: .6; }
+.docente-fino { font-size: 1.4rem; margin: 0; }
 .docente-tabella { border-collapse: collapse; }
 .docente-tabella[hidden] { display: none; }
 .docente-tabella th, .docente-tabella td { text-align: left; padding: .35rem .8rem .35rem 0; border-bottom: 1px solid var(--line); }

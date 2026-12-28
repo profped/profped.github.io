@@ -353,7 +353,10 @@ details.rules-panel li { break-inside: avoid; margin: 0 0 .3rem; }
 details.rules-panel li + li { margin-top: 0; }
 @media (max-width: 860px) { details.rules-panel ul { columns: 1; } }
 
-/* ---------- Finestre di dialogo ---------- */
+/* ---------- Finestre di dialogo ----------
+   Le regole .ll-dialog__head, .ll-dialog__body, --wide e --full, con .sc-sub, .sc-panes, .sc-foot, .sc-foot__grp,
+   .tutte__testa, .tutte__nota e .pers-piede, servono solo ai browser che hanno ancora in memoria gli script di prima:
+   si tolgono alla prossima modifica. Il dialog [finestra] di oggi è .ll-libro, in fondo al file. */
 .ll-dialog {
   width: min(520px, calc(100vw - 2rem));
   max-height: calc(100vh - 2rem);
@@ -928,4 +931,108 @@ html[data-rifaccio] #btn-new, html[data-rifaccio] .topbar, html[data-rifaccio] .
 .ll-rules-btn { min-width: 40px; }
 @media (max-width: 520px) {
   .ll-rules-btn .ll-btn-testo { display: none; }
+}
+
+/* ==========================================================================
+   «Libro aperto»: il dialog [finestra] unico delle suite (ui.js)
+   A sinistra la spiegazione, a destra il lavoro. La misura non dipende mai dal contenuto: ciò che non ci sta scorre dentro.
+   ========================================================================== */
+.ll-libro {
+  --pag: var(--brand);  --pag-on: var(--on-brand);  --pag-line: var(--on-brand);
+  width: min(1220px, calc(100vw - 3rem)); height: min(760px, calc(100vh - 2.5rem));
+  max-width: none; max-height: none; margin: auto; padding: 0; border: 0; border-radius: 18px; overflow: hidden;
+  background: var(--surface); color: var(--text); box-shadow: 0 18px 60px rgba(0, 0, 0, .35);
+  grid-template-columns: minmax(0, 35fr) minmax(0, 65fr); grid-template-rows: minmax(0, 1fr);
+}
+.ll-libro:not([open]) { display: none; }
+.ll-libro[open] { display: grid; }
+.ll-libro::backdrop { background: var(--overlay); }
+:root[data-tema="scuro"] .ll-libro, :root[data-tema="contrasto"] .ll-libro { --pag: var(--brand-soft); --pag-on: var(--text); --pag-line: var(--brand-line); }
+:root[data-tema="contrasto"] .ll-libro { outline: 2px solid var(--control-line); outline-offset: -2px; }
+
+/* la pagina sinistra: il titolo e la spiegazione scorrono, i passi restano sempre in vista */
+.ll-libro__sx { display: flex; flex-direction: column; min-height: 0; background: var(--pag); color: var(--pag-on); }
+.ll-libro__sx :focus-visible { outline-color: var(--pag-on); outline-offset: -4px; }
+.ll-libro__testo { flex: 1 1 auto; min-height: 0; overflow: auto; overscroll-behavior: contain; padding: 2rem 2rem 1.5rem; }
+.ll-libro__titolo, .ll-libro__spiega h3 { margin: 0 0 1rem; font-size: 2.3rem; line-height: 1.12; overflow-wrap: break-word; }
+.ll-libro__spiega h3:focus { outline: none; }
+.ll-libro__spiega p { margin: 0 0 .75rem; font-size: 1.12rem; }
+.ll-libro--passi .ll-libro__titolo { font-size: 1.05rem; font-weight: 600; }
+.ll-libro--passi .ll-libro__spiega h3 { font-size: 2rem; }
+.ll-libro__passi { flex: none; margin: 0 2rem; padding: .75rem 0 1.25rem; border-top: 1px solid var(--pag-line); }
+.ll-libro__passi:empty { display: none; }
+
+/* la pagina destra: ✕, il lavoro, i pulsanti */
+.ll-libro__dx { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+.ll-libro__chiudi {
+  flex: none; align-self: flex-end; width: 44px; height: 44px; margin: .75rem .75rem 0; border-radius: 50%;
+  font: inherit; font-size: 1.15rem; line-height: 1; cursor: pointer;
+  background: var(--surface); color: var(--text); border: 1px solid var(--control-line);
+}
+.ll-libro__chiudi:hover { background: var(--brand-soft); }
+.ll-libro__corpo { flex: 1 1 auto; min-height: 0; overflow: auto; overscroll-behavior: contain; padding: .5rem 2rem 1.5rem; }
+.ll-libro__corpo:focus-visible { outline-offset: -3px; }
+.ll-libro__piede { flex: none; display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: .75rem; padding: 1rem 2rem; border-top: 1px solid var(--line); }
+.ll-libro__piede:empty { display: none; }
+.ll-libro__piede .btn { font-size: 1.1rem; min-height: 50px; padding: .6rem 1.5rem; }
+.ll-libro__piede .btn--link { padding-inline: .5rem; margin-right: auto; }
+
+/* poche righe: più grandi, al centro dell'altezza */
+.ll-libro--breve .ll-libro__corpo { display: grid; align-content: safe center; font-size: 1.2rem; padding-bottom: 3.5rem; }
+.ll-libro--breve .tutte__voce { padding: 1.5rem; gap: .5rem; }
+.ll-libro--breve .tutte__chi { font-size: 1.4rem; }
+.ll-libro .tutte__voce .ses-note { font-size: 1rem; }
+
+/* «Come si usa» */
+.ll-libro .rules-panel { font-size: 1.15rem; }
+.ll-libro .rules-panel > ul, .ll-libro .rules-panel > ol { margin: 0; padding-left: 1.4rem; }
+.ll-libro .rules-panel li + li { margin-top: .8rem; }
+
+/* «Il tuo resoconto» e «Il tuo Traguardo»: l'anteprima e, accanto, il nome */
+.cert-pagina { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 17rem); gap: 1.5rem; align-items: start; }
+
+/* «Il mio allenamento di oggi»: i tab [schede] in basso a sinistra, uno sotto l'altro */
+.ll-libro.sc-card { border-top: 6px solid var(--sess); }
+.ll-libro.sc-card .sc-tabs { display: grid; gap: .15rem; padding: 0; border: 0; }
+.ll-libro.sc-card .sc-tab { min-height: 44px; padding: .25rem .6rem; font-size: 1rem; border: 0; border-radius: var(--radius-sm); color: var(--pag-on); }
+.ll-libro.sc-card .sc-tab:hover { background: color-mix(in srgb, var(--pag-on) 14%, var(--pag)); }
+.ll-libro.sc-card .sc-tab__n, .ll-libro.sc-card .sc-tab[data-done="true"]:not([aria-selected="true"]) .sc-tab__n { width: 1.9rem; height: 1.9rem; background: transparent; border-color: var(--pag-on); color: var(--pag-on); }
+.ll-libro.sc-card .sc-tab[aria-selected="true"] { font-weight: 700; color: var(--pag-on); text-decoration: underline; text-underline-offset: .25em; }
+.ll-libro.sc-card .sc-tab[aria-selected="true"] .sc-tab__n { background: var(--pag-on); border-color: var(--pag-on); color: var(--pag); }
+.ll-libro.sc-card .sc-pane { display: block; padding: 0; }
+.ll-libro.sc-card .sc-pane[hidden] { display: none; }
+.ll-libro.sc-card .sc-pane__count { color: inherit; font-size: 1rem; margin: 0 0 .25rem; }
+.ll-libro.sc-card .sc-foot__status { flex: 1 1 12rem; }
+
+/* schermi bassi (portatili): un po' più di posto alla spiegazione sopra i tab [schede] */
+@media (max-height: 700px) {
+  .ll-libro__testo { padding-top: 1.5rem; }
+  .ll-libro--passi .ll-libro__titolo { margin-bottom: .6rem; }
+  .ll-libro--passi .ll-libro__spiega h3 { font-size: 1.75rem; margin-bottom: .75rem; }
+  .ll-libro__passi { padding: .5rem 0 .75rem; }
+}
+/* tablet stretti e telefono: a tutto schermo */
+@media (max-width: 860px) {
+  .ll-libro { width: 100vw; height: 100vh; height: 100dvh; margin: 0; border-radius: 0; }
+  .ll-libro__testo { padding: 1.25rem 1.25rem 1rem; }
+  .ll-libro__corpo, .ll-libro__piede { padding-inline: 1.25rem; }
+  .cert-pagina { grid-template-columns: minmax(0, 1fr); }
+  .ll-libro__passi { margin: 0 1.25rem; padding: .4rem 0; }
+  .ll-libro.sc-card .sc-tabs { grid-auto-flow: column; justify-content: space-between; }
+  .ll-libro.sc-card .sc-tab { min-width: 0; padding: .25rem; }
+  .ll-libro.sc-card .sc-tab__label { display: block; position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }   /* resta il numero; il nome lo leggono i lettori di schermo */
+}
+/* telefono in verticale: le due pagine una sopra l'altra */
+@media (max-width: 860px) and (min-height: 500px) {
+  .ll-libro { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
+  .ll-libro__sx { max-height: 40vh; }
+  .ll-libro__testo { padding-right: 4.5rem; }
+  .ll-libro__titolo, .ll-libro__spiega h3, .ll-libro--passi .ll-libro__spiega h3 { font-size: 1.6rem; margin-bottom: .6rem; }
+  .ll-libro__spiega p { font-size: 1rem; }
+  .ll-libro__chiudi { position: absolute; top: 0; right: 0; }
+  .ll-libro__corpo { padding-top: 1.25rem; }
+  .ll-libro--breve .ll-libro__corpo { padding-bottom: 1.25rem; }
+  .ll-libro__piede { padding-block: .75rem; gap: .5rem; }
+  .ll-libro__piede .btn { flex: 1 1 auto; font-size: 1rem; padding-inline: .75rem; }
+  .ll-libro__piede .btn--link { flex: 0 0 auto; }
 }

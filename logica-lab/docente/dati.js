@@ -51,11 +51,11 @@
   $('unisci').addEventListener('click', () => {
     const prove = [], guasti = [];
     risposte().resoconti.forEach(x => {
-      const extra = { lezione: x.codice || 'senza codice', resoconto: x.numero };
+      const extra = { lezione: x.codice || 'senza chiave', resoconto: x.numero };
       x.prove.forEach(p => prove.push(Object.assign(p, extra)));
       x.guasti.forEach(g => guasti.push(Object.assign(g, extra)));
     });
-    scaricaFile(M.tabella(prove, guasti, [['lezione', 'codice lezione'], ['resoconto', 'numero resoconto']]), 'logica-lab-risposte', 'lette');
+    scaricaFile(M.tabella(prove, guasti, [['lezione', 'chiave di lezione'], ['resoconto', 'numero resoconto']]), 'logica-lab-risposte', 'lette');
   });
 
   $('cancella').addEventListener('click', () => {

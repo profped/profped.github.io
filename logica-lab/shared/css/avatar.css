@@ -24,7 +24,7 @@
   border: 2px solid var(--sess); border-radius: var(--radius-sm); }
 .av-ask p { margin: 0; font-weight: 700; }
 
-/* Zona 2 della colonna sinistra, «Lezione»: fascia, elenco delle sessioni, poi «Concludi attività» e avatar affiancati.
+/* Zona 2 della colonna sinistra, «Lezione»: fascia, elenco delle sessioni, poi «Concludi lezione» e avatar affiancati.
    Con una sessione in corso la fascia ha strisce diagonali nel colore della sessione; senza sessione (o in pausa)
    e in alto contrasto è grigio-blu (--lez). La seconda striscia va verso il nero dove il testo è bianco (Chiaro e Caldo)
    e verso il bianco dove è scuro (Scuro): così il titolo si legge su entrambe (contrasto.test.js). */
@@ -42,6 +42,11 @@
     background: repeating-linear-gradient(45deg, var(--sess) 0 14px, var(--lez-striscia) 14px 28px); color: var(--sess-on);
   }
 }
+/* Il segno della chiave: a destra, all'altezza del nome (default-lesson-ui.js); il testo non ci passa sotto. */
+.lesson-box__key { display: none; }
+.lesson-box__band--chiave { position: relative; padding-right: 2.9rem; }
+.lesson-box__band--chiave .lesson-box__key { display: block; position: absolute; right: .6rem; top: 50%; width: 2.04rem; height: .935rem; transform: translateY(-50%); }
+.lesson-box__key svg { display: block; width: 100%; height: 100%; }
 .lesson-box__title { flex: 1 0 100%; font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; line-height: 1.2; }
 .lesson-box__code { font-size: 1rem; font-weight: 600; }
 .lesson-box__code[hidden], .lesson-box__sessions[hidden] { display: none; }

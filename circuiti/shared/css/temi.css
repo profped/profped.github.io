@@ -1,4 +1,4 @@
-/* Collega i temi della suite (temi-suite.css, copiato dal nucleo) a Circuiti. Va caricato dopo gli altri fogli.
+/* Collega i temi della suite (temi-suite.css, caricato dal nucleo) a Circuiti. Va caricato dopo gli altri fogli.
    Con «Alto contrasto» acceso valgono i suoi colori, non quelli del tema. I colori con un significato
    (ok, svista, fili, LED, componenti) non stanno qui. */
 :root[data-tema]:not(.suite-high-contrast) {

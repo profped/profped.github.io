@@ -1,6 +1,6 @@
 /* Suite Circuiti – registro delle app per le sessioni (nucleo comune: shared/core/session.js).
    `fasce` dice quale livello di ogni app corrisponde a Passeggiata (id 'base'), Sfida ('intermedio'), Impresa ('avanzato') e Leggenda ('maestro', dove c'è).
-   Chiavi e identificatori restano quelli di sempre: cambiano solo i nomi che si leggono (scala comune in shared/core/levels.js).
+   Chiavi e identificatori restano quelli di sempre: cambiano solo i nomi che si leggono (scala comune in levels.js, nel nucleo).
    Gli identificatori dei livelli sono i numeri come testo ('1', '2', ...), gli stessi che il guscio passa a `record()`.
    Gli `id` sono quelli di `APP.id` in apps/<app>/app.js. */
 window.LogicaLab = window.LogicaLab || {};

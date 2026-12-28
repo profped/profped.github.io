@@ -23,7 +23,7 @@
       numero(e.errors) + '.' + numero(e.hints) + (e.solution ? 'S' : '');
   }
 
-  /* activity = { id, code }, sessions = le sessioni come sono salvate (entries e left). */
+  /* activity = { id, code } (code è null senza chiave di lezione), sessions = le sessioni come sono salvate (entries e left). */
   function build(activity, sessions) {
     const blocchi = sessions.slice().sort((a, b) => a.startedAt - b.startedAt).map(function (s) {
       const tutte = (s.entries || []).map(e => [e.at || 0, prova(e, false)])
@@ -31,7 +31,7 @@
         .sort((a, b) => a[0] - b[0]);
       return String(s.id).toUpperCase() + ':' + tutte.map(x => x[1]).join('+');
     });
-    const corpo = [VERSIONE, activity.id, activity.code].concat(blocchi).join('*');
+    const corpo = [VERSIONE, activity.id, activity.code || '-'].concat(blocchi).join('*');
     return corpo + '*' + controllo(corpo);
   }
 
@@ -58,7 +58,7 @@
       }
       sessioni.push({ id: due[0].toLowerCase(), prove: prove });
     }
-    return { versione: 1, attivita: pezzi[1], codiceLezione: pezzi[2], sessioni: sessioni };
+    return { versione: 1, attivita: pezzi[1], codiceLezione: pezzi[2] === '-' ? '' : pezzi[2], sessioni: sessioni };
   }
 
   const api = { VERSIONE, APP, build, parse };

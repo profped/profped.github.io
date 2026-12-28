@@ -200,7 +200,7 @@ LogicaLab.certificate = (function () {
     const info = { name: quem().name || '', pair: !!(quem().pair || quem().plural), summary: sum() };
 
     const wrap = document.createElement('div');
-    wrap.className = 'stack';
+    wrap.className = 'cert-pagina';
 
     const who = nomiBlocco('cert', 'Nome da scrivere sul resoconto', id ? S.summary(id).who : S.getWho(), w => {
       S.setWho(w, id || undefined);
@@ -213,31 +213,24 @@ LogicaLab.certificate = (function () {
     canvas.setAttribute('role', 'img');
     canvas.setAttribute('aria-label', 'Anteprima del resoconto');
 
-    const row = document.createElement('div');
-    row.className = 'row';
     const bPng = document.createElement('button');
     bPng.type = 'button'; bPng.className = 'btn btn--primary'; bPng.textContent = 'Scarica PNG';
     const bPdf = document.createElement('button');
     bPdf.type = 'button'; bPdf.className = 'btn btn--primary'; bPdf.textContent = 'Scarica PDF';
-    row.append(bPng, bPdf);
 
-    wrap.append(who.el, canvas, row);
+    wrap.append(canvas, who.el);
 
     const s0 = sum();
-    if (s0 && s0.status === 'conclusa') {
-      const note = document.createElement('p');
-      note.className = 'field__help';
-      note.textContent = 'Sessione conclusa: il resoconto resta disponibile ' +
-        (s0.activity ? 'finché l\u2019attività non è conclusa.' : 'fino alle ' + S.clockText(s0.expiresAt) + '.');
-      wrap.append(note);
-    }
+    const nota = s0 && s0.status === 'conclusa'
+      ? 'Sessione conclusa: il resoconto resta disponibile ' + (s0.activity ? 'finché la lezione non è conclusa.' : 'fino alle ' + S.clockText(s0.expiresAt) + '.')
+      : null;
 
     function redraw() { info.summary = sum(); draw(canvas, info); }
     function scaricato() { if (id) S.markCertDownloaded(id); }
     bPng.addEventListener('click', () => { canvas.toBlob(b => download(b, 'resoconto-' + ((globalThis.LogicaLab || {}).suite || {}).chiaveFile + '.png'), 'image/png'); scaricato(); });
     bPdf.addEventListener('click', () => { download(canvasToPdfBlob(canvas), 'resoconto-' + ((globalThis.LogicaLab || {}).suite || {}).chiaveFile + '.pdf'); scaricato(); });
 
-    LogicaLab.ui.dialog('Il tuo resoconto', wrap, { wide: true });
+    LogicaLab.ui.libro('Il tuo resoconto', wrap, { spiega: nota, pulsanti: [bPng, bPdf] });
     redraw();
   }
 
@@ -252,7 +245,7 @@ LogicaLab.certificate = (function () {
     const info = { name: quem().name || '', pair: !!(quem().pair || quem().plural), traguardo: t };
 
     const wrap = document.createElement('div');
-    wrap.className = 'stack';
+    wrap.className = 'cert-pagina';
     const who = nomiBlocco('trag', 'Nome da scrivere sul Traguardo', sum ? sum.who : S.getWho(), w => {
       S.setWho(w, sid || undefined);
       const q = quem(); info.name = q.name || ''; info.pair = !!(q.pair || q.plural);
@@ -262,20 +255,17 @@ LogicaLab.certificate = (function () {
     canvas.className = 'cert-preview';
     canvas.setAttribute('role', 'img');
     canvas.setAttribute('aria-label', 'Anteprima del Traguardo');
-    const row = document.createElement('div');
-    row.className = 'row';
     const bPng = document.createElement('button');
     bPng.type = 'button'; bPng.className = 'btn btn--primary'; bPng.textContent = 'Scarica PNG';
     const bPdf = document.createElement('button');
     bPdf.type = 'button'; bPdf.className = 'btn btn--primary'; bPdf.textContent = 'Scarica PDF';
-    row.append(bPng, bPdf);
-    wrap.append(who.el, canvas, row);
+    wrap.append(canvas, who.el);
 
     function redraw() { drawTraguardo(canvas, info); }
     const base = 'traguardo-' + t.fascia + '-' + t.app;
     bPng.addEventListener('click', () => canvas.toBlob(b => download(b, base + '.png'), 'image/png'));
     bPdf.addEventListener('click', () => download(canvasToPdfBlob(canvas), base + '.pdf'));
-    LogicaLab.ui.dialog('Il tuo Traguardo', wrap, { wide: true });
+    LogicaLab.ui.libro('Il tuo Traguardo', wrap, { spiega: null, pulsanti: [bPng, bPdf] });
     redraw();
   }
 

@@ -14,13 +14,25 @@ LogicaLab.version = (function () {
   const DATI = {
     suite: {
       nome: 'Logica Lab',
-      versione: '1.61.0',
-      data: '2026-12-27',
+      versione: '1.62.2',
+      data: '2026-12-28',
       novita: [
-        'A sinistra, la lezione ha un nome: «Lezione di oggi», con il giorno.',
-        'Se hai inserito il codice della lezione, al posto del nome c\'è il codice.'
+        'Il pulsante per finire ora si chiama «Concludi lezione».'
       ],
       storia: [
+        { versione: '1.62.1', data: '2026-12-28', novita: [
+        'Il titolo della lezione è lo stesso con e senza chiave: «Lezione di oggi», con il giorno.',
+        'Con la chiave ci sono anche la classe e il disegno di una chiave.'
+      ] },
+        { versione: '1.62.0', data: '2026-12-28', novita: [
+        'Il codice lezione ora si chiama chiave di lezione ed è molto più corto.',
+        'Se il computer si spegne, rientri nella lezione scrivendo di nuovo la chiave.',
+        'Anche senza chiave, «Concludi lezione» ti fa salvare il resoconto e poi cancella tutto.'
+      ] },
+        { versione: '1.61.0', data: '2026-12-27', novita: [
+        'A sinistra, la lezione ha un nome: «Lezione di oggi», con il giorno.',
+        'Se hai inserito il codice della lezione, al posto del nome c\'è il codice.'
+      ] },
         { versione: '1.60.1', data: '2026-12-27', novita: [
         'A sinistra, il titolo «Lezione» ha le strisce del colore della tua sessione.',
         'Se cambi il colore o il tema, cambiano insieme.'
@@ -34,7 +46,7 @@ LogicaLab.version = (function () {
         'La descrizione di un\'app compare passandoci sopra.'
       ] },
         { versione: '1.58.0', data: '2026-12-26', novita: [
-        'In «Concludi attività» e nella Home c\'è «Copia i dati della lezione», per il modulo del docente.'
+        'In «Concludi lezione» e nella Home c\'è «Copia i dati della lezione», per il modulo del docente.'
       ] },
         { versione: '1.57.0', data: '2026-12-26', novita: [
         'La colonna a sinistra è un riquadro solo: in alto la sessione, sotto la lezione.',
@@ -45,7 +57,7 @@ LogicaLab.version = (function () {
       ] },
         { versione: '1.55.0', data: '2026-12-26', novita: [ 'Miglioramenti interni: nell\'uso non cambia niente.' ] },
         { versione: '1.54.0', data: '2026-12-26', novita: [
-        '«Concludi attività» ora sta a sinistra, nel riquadro «Lezione», sotto la sessione.',
+        '«Concludi lezione» ora sta a sinistra, nel riquadro «Lezione», sotto la sessione.',
         'La scheda della sessione è più compatta: quando le tessere sono tante scorrono solo loro.'
       ] },
         { versione: '1.53.0', data: '2026-12-26', novita: [
@@ -54,7 +66,7 @@ LogicaLab.version = (function () {
       ] },
         { versione: '1.52.0', data: '2026-12-26', novita: [
         'Quando inizi una sessione puoi scegliere un avatar, se vuoi: vale per tutta la lezione.',
-        'Anche senza codice c\'è una lezione: dura un\'ora, si può allungare di un\'altra e si chiude con «Concludi attività».'
+        'Anche senza codice c\'è una lezione: dura un\'ora, si può allungare di un\'altra e si chiude con «Concludi lezione».'
       ] },
         { versione: '1.51.0', data: '2026-12-26', novita: [
         'Lo schema è centrato e più grande: lo spazio per le coordinate non resta più vuoto.',
@@ -97,10 +109,10 @@ LogicaLab.version = (function () {
         ] },
         { versione: '1.39.0', data: '2026-12-23', novita: [
         'C\'è la modalità lezione: incolla in Impostazioni il codice che trovi su Classroom. Senza codice non cambia nulla.',
-        'Alla fine, «Concludi attività» prepara il resoconto con un QR (senza nomi) e cancella i dati della lezione dal computer.'
+        'Alla fine, «Concludi lezione» prepara il resoconto con un QR (senza nomi) e cancella i dati della lezione dal computer.'
         ] },
         { versione: '1.38.0', data: '2026-12-23', novita: [
-        'Terzo pezzo della modalità lezione: con «Concludi attività» si rivede il percorso della lezione, si scarica il resoconto e si cancellano i dati dal computer.',
+        'Terzo pezzo della modalità lezione: con «Concludi lezione» si rivede il percorso della lezione, si scarica il resoconto e si cancellano i dati dal computer.',
         'Il campo per il codice della lezione non c\'è ancora, quindi per ora non cambia nulla.'
         ] },
         { versione: '1.37.0', data: '2026-12-23', novita: [

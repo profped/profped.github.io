@@ -240,7 +240,7 @@ LogicaLab.settings = (function () {
     help.className = 'field__help';
     const att = LogicaLab.activity.current();
     help.textContent = att
-      ? 'È attiva la lezione della classe ' + att.classe + '. Per finirla usa «Concludi attività». Un codice diverso ne inizia un\u2019altra.'
+      ? 'È attiva la lezione della classe ' + att.classe + '. Per finirla usa «Concludi lezione». Un codice diverso ne inizia un\u2019altra.'
       : 'Incolla il codice che trovi su Classroom. Senza codice non cambia nulla.';
     field.append(label, input, help);
     const esito = document.createElement('p');
@@ -327,7 +327,7 @@ LogicaLab.settings = (function () {
     }
     select(firstTab, globalPane);
 
-    dlg = LogicaLab.ui.dialog('Impostazioni', wrap);
+    dlg = LogicaLab.ui.dialog('Impostazioni', wrap, { spiega: null });      // `dialog`, non `libro`: Logica Lab lo avvolge per aggiungere la sua lezione
   }
 
   uso();

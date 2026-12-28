@@ -1,7 +1,7 @@
 /* NUCLEO COMUNE delle suite (v1): si modifica solo qui, repo prof-pedrelli/nucleo. */
 /* Logica Lab – comportamenti del layout di gioco, uguali per tutte le app.
    1. «Come si usa» (le istruzioni in <details id="rules-details">): diventa un pulsante accanto al nome dell'app, che apre
-      una finestra; alla prima visita di ogni app si apre da sola, solo su schermi larghi.
+      il dialog [finestra] comune (ui.js, da caricare prima): la frase introduttiva a sinistra, le istruzioni a destra; alla prima visita di ogni app si apre da sola, solo su schermi larghi.
    2. «Cambia schema»: quando uno schema è concluso (il riquadro #feedback ha la classe feedback--ok
       oppure feedback--fine, quest'ultima per «Mostra la soluzione») il pulsante #btn-new diventa quello principale
       (btn--primary), così si capisce qual è il passo successivo. Decide sempre l'utente: nessun passaggio automatico.
@@ -14,20 +14,17 @@
 
   const det = document.getElementById('rules-details');
   if (det) {
-    /* Le istruzioni scritte nella pagina passano in una finestra. Si spostano (non si copiano),
+    /* Le istruzioni scritte nella pagina passano nel dialog, che resta nella pagina anche da chiuso. Si spostano (non si copiano),
        così gli script delle app continuano a trovarle per id. */
-    const dlg = document.createElement('dialog');
+    const pezzi = Array.from(det.children).filter(function (el) { return el.tagName !== 'SUMMARY'; });
+    const intro = [];
+    while (pezzi.length > 1 && pezzi[0].tagName === 'P') intro.push(pezzi.shift());
+    const pulsanti = pezzi.filter(function (el) { return el.tagName === 'BUTTON'; });      // «Regole del…»
+    const corpo = document.createElement('div');
+    corpo.className = 'rules-panel';
+    pezzi.forEach(function (el) { if (pulsanti.indexOf(el) < 0) corpo.appendChild(el); });
+    const dlg = LogicaLab.ui.libro('Come si usa', corpo, { spiega: intro, pulsanti: pulsanti, resta: true });
     dlg.id = 'rules-dialog';
-    dlg.className = 'll-dialog ll-dialog--wide';
-    dlg.setAttribute('aria-label', 'Come si usa');
-    dlg.innerHTML = '<div class="ll-dialog__head"><h2>Come si usa</h2>' +
-      '<button type="button" class="btn" aria-label="Chiudi">✕</button></div>' +
-      '<div class="ll-dialog__body rules-panel"></div>';
-    const corpo = dlg.querySelector('.ll-dialog__body');
-    Array.from(det.children).forEach(function (el) { if (el.tagName !== 'SUMMARY') corpo.appendChild(el); });
-    dlg.querySelector('.ll-dialog__head button').addEventListener('click', function () { dlg.close(); });
-    dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
-    document.body.appendChild(dlg);
     det.remove();
 
     const apri = document.createElement('button');

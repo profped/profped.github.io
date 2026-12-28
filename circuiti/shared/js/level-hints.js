@@ -1,4 +1,4 @@
-/* Suite Circuiti – livello suggerito (Tailwind). Stesse regole di Logica Lab (fasce, soglie, messaggi in shared/core).
+/* Suite Circuiti – livello suggerito (Tailwind). Stesse regole di Logica Lab (fasce, soglie, messaggi in levels.js e messages.js, nel nucleo).
    - checkChoice(n): avviso gentile quando si sceglie un livello più alto di quello suggerito (una volta per sessione
      e per fascia). Il livello parte comunque: i livelli non si bloccano mai.
    - afterAnswer(): dopo la risposta, annuncia un Traguardo appena ottenuto e, se serve, suggerisce di provare un livello
@@ -44,7 +44,7 @@ LogicaLab.levelHints = (function () {
     return { box: b, row: row };
   }
 
-  /* ---------- Maestro: l'unico livello che si apre con un patto (regole in shared/core/levels.js) ---------- */
+  /* ---------- Maestro: l'unico livello che si apre con un patto (regole in levels.js, nel nucleo) ---------- */
   function maestroLevel() { return ok() ? L().livelloDiFascia(app, 'maestro') : null; }
   function isMaestro(n) { const m = maestroLevel(); return Boolean(m) && String(n) === String(m); }
   function isLocked(n) { return isMaestro(n) && S().maestroMancano(cfg.appId).length > 0; }

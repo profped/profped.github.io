@@ -41,13 +41,14 @@
     body.insertBefore(skip, body.firstChild);
   }
 
-  /* In modalità lezione: «Concludi attività», in alto e lontano dai pulsanti di gioco (activity-report.js). */
+  /* In modalità lezione: «Concludi lezione», in alto e lontano dai pulsanti di gioco (activity-report.js). */
   const att = window.LogicaLab && LogicaLab.activity && LogicaLab.activity.current();
   if (att && LogicaLab.activityReport) {
     const fine = document.createElement('button');
     fine.type = 'button';
+    fine.id = 'll-concludi-lezione';             // segno stabile: Logica Lab trova il pulsante da qui, non dalla scritta
     fine.className = 'btn btn--outline ll-settings-btn';
-    fine.textContent = 'Concludi attività';
+    fine.textContent = 'Concludi lezione';
     fine.setAttribute('aria-haspopup', 'dialog');
     fine.addEventListener('click', function () { LogicaLab.activityReport.open(att.id); });
     const nav = header.querySelector('.ll-header__nav');

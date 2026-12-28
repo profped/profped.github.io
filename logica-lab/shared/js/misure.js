@@ -3,8 +3,8 @@
    - Un riepilogo per prova, aggiornato mentre si lavora (così restano anche le prove lasciate a metà).
    - Niente nomi, testi scritti, avatar, identificativi di sessione o di lezione; nessun invio in rete.
      Ogni riga ha un numero casuale, solo per riconoscere i doppioni quando si uniscono più file.
-   - I dati sono quelli di una lezione: si cancellano quando inizia la successiva (nuovo codice, nuova lezione senza
-     codice, o 2 ore di silenzio), e comunque dopo 7 giorni.
+   - I dati sono quelli di una lezione: si cancellano quando inizia la successiva (con o senza chiave, o dopo
+     2 ore di silenzio), e comunque dopo 7 giorni.
    - Si consegnano con «Copia i dati» (consegna.js); il docente può anche leggerli da docente/dati.html.
    Va caricato nel <head>, dopo suite.js, così vede anche gli errori di avvio.
    Le app chiamano: prova, rifai, conto, fine, lascia, mossa, annulla, ricomincia, utile.
@@ -78,64 +78,38 @@ LogicaLab.misure = (function () {
 
   /* ---------- La lezione a cui appartengono i dati ---------- */
 
-  /* k riconosce la lezione (non si esporta); codice è quello del docente; fino è la scadenza. */
-  function contesto() {
-    const L = LogicaLab.lesson;
-    if (!L) return { k: null };
-    const st = L.sync();
-    if (st.off) {
-      const a = LogicaLab.activity && LogicaLab.activity.current();
-      const cod = (a && a.code) || null;
-      return { k: 'u' + (cod || st.off.id), codice: cod };
-    }
-    return st.def ? { k: 'd' + st.def.startedAt, codice: null, fino: st.def.endsAt } : { k: null };
-  }
+  /* La lezione in corso (activity.js), o null: id, code (la chiave) e da (l'allenamento senza chiave che è confluito qui). */
+  function lezione() { const A = LogicaLab.activity; return (A && A.current && A.current()) || null; }
   const numeroCasuale = () => Math.random().toString(36).slice(2, 10);
 
   /* Da chiamare prima di scrivere: se è iniziata un'altra lezione, toglie i dati di quella di prima.
      Restano le prove fatte dopo la sua fine (dopo = true) e quella sullo schermo. */
   function blocco(db, ora) {
-    const c = contesto();
+    const a = lezione();
     let m = db.lezione;
     if (m && ora - m.at > LEZIONE_MS) { db.prove = []; db.guasti = []; m = null; }
-    else if (m && c.k && m.k && c.k !== m.k) {
-      // il codice inserito a lezione senza codice ancora in corso subentra: è la stessa lezione
-      const subentra = m.k.charAt(0) === 'd' && c.k.charAt(0) === 'u' && m.fino > ora && !db.prove.some(p => p.dopo);
-      if (!subentra) {
-        db.prove = db.prove.filter(p => p.dopo || p.id === corrente);
-        db.prove.forEach(function (p) { if (!p.dopo) p.ripresa = true; delete p.dopo; });
-        db.guasti = [];
-        m = null;
-      }
+    else if (m && a && m.k && a.id !== m.k && a.da !== m.k) {       // con `da` è la stessa lezione, a cui si è aggiunta la chiave
+      db.prove = db.prove.filter(p => p.dopo || p.id === corrente);
+      db.prove.forEach(function (p) { if (!p.dopo) p.ripresa = true; delete p.dopo; });
+      db.guasti = [];
+      m = null;
     }
-    m = m || { k: null, codice: null, fino: 0, num: numeroCasuale(), at: ora };
-    if (c.k) { m.k = c.k; m.codice = c.codice; m.fino = c.fino || 0; }
+    m = m || { k: null, codice: null, num: numeroCasuale(), at: ora };
+    if (a) { m.k = a.id; m.codice = a.code; }
     m.at = ora;
     db.lezione = m;
-    return c;
-  }
-  /* «Concludi attività» nella lezione senza codice. */
-  function chiudi() {
-    const db = leggi();
-    if (!db.lezione) return;
-    db.lezione.fino = 0;
-    scriviChiave(KEY, db);
+    return a;
   }
 
   /* ---------- Primo incontro con l'app (nella lezione) ---------- */
 
-  function chiaveLezione() {
-    const L = LogicaLab.lesson;
-    if (!L) return null;
-    const st = L.sync();
-    return st.off ? 'u' + st.off.id : st.def ? 'd' + st.def.startedAt : null;
-  }
-  /* La lezione di default nasce solo con la prima sessione: chi è arrivato prima ci entra. Finita la lezione
+  function idLezione() { return (lezione() || {}).id || null; }
+  /* La lezione senza chiave nasce solo con la prima sessione: chi è arrivato prima ci entra. Finita la lezione
      (o dopo 2 ore di silenzio) si riparte. */
   function primoIncontro(appId, ora) {
     let v = leggiChiave(VISTE_KEY);
-    const k = chiaveLezione();
-    if (!v || ora - v.at > LEZIONE_MS || (v.k && v.k !== k)) v = { k: null, apps: [] };
+    const k = idLezione();
+    if (!v || ora - v.at > LEZIONE_MS || (v.k && v.k !== k && v.k !== (lezione() || {}).da)) v = { k: null, apps: [] };
     const primo = v.apps.indexOf(appId) < 0;
     if (primo) v.apps.push(appId);
     v.k = k || v.k;
@@ -156,15 +130,15 @@ LogicaLab.misure = (function () {
   /* Ripresa: la prova continua in un altro giorno o in un'altra lezione. La lezione resta segnata nella partita salvata
      (tally.mlez), non nei riepiloghi: se cambia, o se è cambiato il giorno, il riepilogo prende il segno. */
   function controllaRipresa(p, tally) {
-    const k = chiaveLezione();
-    if (p.giorno !== giorno(adesso()) || (tally.mlez && k && tally.mlez !== k)) p.ripresa = true;
+    const k = idLezione();
+    if (p.giorno !== giorno(adesso()) || (tally.mlez && k && tally.mlez !== k && tally.mlez !== lezione().da)) p.ripresa = true;
     if (k && !tally.mlez) tally.mlez = k;
   }
 
   function nuovaRiga(appId, puzzle, tally, stato, rifacimento) {
     const db = leggi(), ora = adesso(), v = versioneDi(appId);
     corrente = null;
-    const c = blocco(db, ora);
+    const a = blocco(db, ora);
     tally.mid = nuovoId();
     const riga = {
       id: tally.mid, giorno: giorno(ora), app: appId, versione: v.app, suite: v.suite,
@@ -176,7 +150,7 @@ LogicaLab.misure = (function () {
       finestra: (window.innerWidth || 0) + 'x' + (window.innerHeight || 0), comandi: [], guasti: []
     };
     controllaRipresa(riga, tally);
-    if (db.lezione.k && !c.k) riga.dopo = true;          // la lezione di prima è finita: è della prossima
+    if (db.lezione.k && !a) riga.dopo = true;          // la lezione di prima è finita: è della prossima
     db.prove.push(riga);
     if (db.prove.length > MAX_PROVE) db.prove.splice(0, db.prove.length - MAX_PROVE);
     scriviChiave(KEY, db);
@@ -356,6 +330,6 @@ LogicaLab.misure = (function () {
   return {
     prova: sicura(prova), rifai: sicura(rifai), conto: sicura(conto), fine: sicura(fine), lascia: sicura(lascia),
     mossa: sicura(mossa), annulla: sicura(annulla), ricomincia: sicura(ricomincia), utile: sicura(utile),
-    codice, guasto, leggi, pulisci, cancella, csv, tabella, salva: sicura(salva), chiudi: sicura(chiudi)
+    codice, guasto, leggi, pulisci, cancella, csv, tabella, salva: sicura(salva)
   };
 })();
